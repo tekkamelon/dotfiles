@@ -24,9 +24,17 @@ elif bat0_status=$(cat /sys/class/power_supply/BAT0/capacity) ; then
 	# BAT0の値のみ表示
 	printf '<🔋:%s%%>\n' "${bat0_status}"
 
-else
+# BAT1の有無を確認,残量を取得
+elif bat1_status=$(cat /sys/class/power_supply/BAT1/capacity) ; then
 
-	exit 0
+	# BAT1の値のみ表示
+	printf '<🔋:%s%%>\n' "${bat1_status}"
+
+# BATTERYの有無を確認,残量を取得
+elif battery_status=$(cat /sys/class/power_supply/BATTERY/capacity) ; then
+
+	# BATTERYの値のみ表示
+	printf '<🔋:%s%%>\n' "${battery_status}"
 
 fi
 
