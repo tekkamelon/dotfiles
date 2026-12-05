@@ -6,6 +6,8 @@ set -o vi
 # ====== エイリアスの設定 ======
 # ソフトの起動
 alias popshop='io.elementary.appcenter'
+# fbtermはuim-fep併用が正規起動 (無いとIME無効)
+alias fbterm='LANG=ja_JP.UTF-8 fbterm -- uim-fep'
 alias scad='openscad' 
 alias w3b='w3m -B'
 

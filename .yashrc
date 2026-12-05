@@ -4,7 +4,7 @@
 # This is a sample initialization script for yash. Copy this file to ~/.yashrc
 # and add your favorite customization to it.
 
-PS1='$(print -n "${USER}@${HOST%%.*} ";[[ "$HOME" == "$PWD" ]] && print -n "~" ||([[ "${PWD##*/}" == "" ]] && print -n "/" || print -n "${PWD##*/}");print "$ ")'
+PS1='$(printf %s "${USER}@$(hostname) "; if [[ "${HOME}" == "${PWD}" ]]; then printf %s "~"; elif [[ "${PWD##*/}" == "" ]]; then printf %s "/"; else printf %s "${PWD##*/}"; fi; printf %s "\$ ")'
 
 # Firstly, load the common customization script.
 # If you don't like settings applied in this script, remove this line.
