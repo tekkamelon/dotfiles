@@ -9,6 +9,7 @@ local float_netrw_win = nil
 local float_netrw_buf = nil
 local return_win = nil
 
+
 -- カーソル下のnetrwパスを取得する
 -- ツリー表示中はカーソル行の深さを考慮する必要があるため, パスの解決もnetrw自身に任せる
 -- ファイルならフルパス, ディレクトリならフルパス, 取得失敗時はnil
@@ -120,6 +121,8 @@ vim.api.nvim_create_autocmd('FileType', {
 			and vim.api.nvim_win_is_valid(float_netrw_win)
 			and vim.api.nvim_win_get_buf(float_netrw_win) == args.buf
 		then
+			-- netrwの折り返しを有効
+			vim.wo[float_netrw_win].wrap = true
 			apply_netrw_mappings(args.buf)
 		end
 	end,
