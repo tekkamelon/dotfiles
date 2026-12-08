@@ -1,0 +1,43 @@
+{
+  "$schema": "https://charm.land/crush.json",
+  "providers": {
+    "sakura": {
+      "type": "completions",
+      "name": "Sakura AI Engine",
+      "base_url": "https://api.ai.sakura.ad.jp/v1",
+      "api_key": "$SAKURA_API_KEY",
+      "models": [
+        {
+          "id": "gpt-oss-120b",
+          "name": "gpt-oss-120b",
+          "context_window": 131072,
+          "default_max_tokens": 16384
+        },
+        {
+          "id": "preview/Kimi-K2.6",
+          "name": "Kimi-K2.6",
+          "context_window": 262144,
+          "default_max_tokens": 16384
+        },
+        {
+          "id": "preview/Kimi-K2.7-Code",
+          "name": "Kimi-K2.7-Code",
+          "context_window": 262144,
+          "default_max_tokens": 16384
+        },
+        {
+          "id": "preview/Qwen3.6-35B-A3B",
+          "name": "Qwen3.6-35B-A3B",
+          "context_window": 262144,
+          "default_max_tokens": 16384
+        },
+        {
+          "id": "preview/gemma-4-31B-it",
+          "name": "gemma-4-31B-it",
+          "context_window": 262144,
+          "default_max_tokens": 16384
+        }
+      ]
+    }
+  }
+}
