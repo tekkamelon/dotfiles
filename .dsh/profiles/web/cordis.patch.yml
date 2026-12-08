@@ -95,14 +95,11 @@
   config:
     provider: opencode-go
     model: deepseek-v4.1-flash
+    reasoningEffort: low
 - id: locale
   name: "@deepseek-ai/dsh-client-locale"
   config:
     preference: ja
-- id: tools
-  name: "@deepseek-ai/dsh-tools"
-  config:
-    mode: ptc
 # Default agent preset (mode) for new sessions: PTC.
 - id: agent-preset-registry
   name: "@deepseek-ai/dsh-agent-preset-registry"
