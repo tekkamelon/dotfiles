@@ -51,9 +51,6 @@ local function setup_options()
 		skip_loading_mswin = 1,
 		mapleader = ' ',
 
-		-- netrw
-		netrw_banner = 0,
-		netrw_liststyle = 3,
 	}
 
 	-- vimオプション

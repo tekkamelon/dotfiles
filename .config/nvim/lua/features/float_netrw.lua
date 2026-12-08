@@ -1,6 +1,11 @@
 -- float_netrw.lua
 -- 左上フロートウィンドウでnetrwを扱うモジュール
 
+-- バナー表示をOFF
+vim.g.netrw_banner = 0
+-- ツリー表示
+vim.g.netrw_liststyle = 3
+
 local M = {}
 
 local augroup = vim.api.nvim_create_augroup('float_netrw', { clear = true })
