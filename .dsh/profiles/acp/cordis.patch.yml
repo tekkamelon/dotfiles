@@ -17,6 +17,81 @@
   config:
     providers:
       opencode-go: {}
+      # Sakura AI Engine (OpenAI-compatible Chat Completions).
+      # Credential: the saved llm-pi-ai/sakura record, else $SAKURA_API_KEY.
+      # max_tokens is the only output cap the endpoint reads; max_completion_tokens
+      # and store are ignored, so both are corrected here.
+      sakura:
+        displayName: SAKURA AI Engine
+        apiKeyEnv: SAKURA_API_KEY
+        api: openai-completions
+        baseURL: https://api.ai.sakura.ad.jp/v1
+        compat:
+          maxTokensField: max_tokens
+          supportsStore: false
+        models:
+          # reasoning_effort accepts low, high, xhigh, max, or "none"; not medium.
+          - id: preview/DeepSeek-V4.1-Flash-1017
+            name: DeepSeek V4.1 Flash
+            contextWindow: 1048575
+            maxTokens: 32000
+            input: [text, image]
+            reasoningEfforts:
+              off: none
+              low: low
+              high: high
+              xhigh: xhigh
+              max: max
+          # GLM and Kimi always think; "none" neither disables nor errors.
+          - id: preview/GLM-5.3-Flash
+            name: GLM-5.3 Flash
+            contextWindow: 1048575
+            maxTokens: 32000
+            input: [text, image]
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+          - id: preview/Kimi-K2.7-Code
+            name: Kimi K2.7 Code
+            contextWindow: 262144
+            maxTokens: 32000
+            input: [text, image]
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+          - id: preview/Qwen3.6-35B-A3B
+            name: Qwen3.6 35B A3B
+            contextWindow: 262144
+            maxTokens: 32000
+            input: [text, image]
+            reasoningEfforts:
+              off: none
+              low: low
+              medium: medium
+              high: high
+          # Gemma thinks only when asked; "none" keeps the Off choice available.
+          - id: preview/gemma-4-31B-it
+            name: Gemma 4 31B
+            contextWindow: 262144
+            maxTokens: 32000
+            input: [text, image]
+            reasoningEfforts:
+              off: none
+              low: low
+              medium: medium
+              high: high
+          # gpt-oss-120b refuses reasoning_effort "none" and takes text only.
+          - id: gpt-oss-120b
+            name: GPT-OSS 120B
+            contextWindow: 131072
+            maxTokens: 32000
+            input: [text]
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
 - id: acp
   name: "@deepseek-ai/dsh-acp"
   config:
