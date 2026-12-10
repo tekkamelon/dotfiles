@@ -7,7 +7,10 @@
 -- init.luaの読み込み中はload=false相当となり, packadd!でruntimepathだけが追加される
 vim.pack.add({
 	{ src = "https://github.com/lumen-oss/lz.n" },
-}, { confirm = false })
+}, {
+	-- vim.pack.add時に確認ダイアログを表示しない
+	confirm = false
+})
 
 -- 起動時にsetupを必要としない依存関係用プラグインはvim.packで管理
 -- runtimepathに追加するだけで, plugin/以下のスクリプトは読み込まない
@@ -65,11 +68,7 @@ vim.pack.add({
 	{ src = "https://github.com/haya14busa/vim-edgemotion" },
 
 	-- lua製プラグイン
-	-- nvim-treesitter(main branch)はparserのbuildにtree-sitter CLI (0.26.1 or later)とC compilerを要求する
-	-- 前提条件: cc/gcc等のC compilerがPATHにあること
-	-- tree-sitter CLIの導入手順 (npm経由は非推奨, apt版は0.22.6と古いためGitHubのbinaryを使用):
-	--   curl -sL https://github.com/tree-sitter/tree-sitter/releases/download/v0.26.13/tree-sitter-linux-x64.gz | gzip -dc > ~/.local/bin/tree-sitter && chmod +x ~/.local/bin/tree-sitter
-	-- version確認: tree-sitter --version
+	-- tree-sitterのインストールは`nvim/README.md`を参照
 	-- Neovim 0.12ではfrozenのmasterではなくmainブランチを使用
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
 	{ src = "https://github.com/neovim/nvim-lspconfig" },
@@ -138,9 +137,15 @@ vim.pack.add({
 		src = "https://github.com/williamboman/mason-lspconfig.nvim",
 		version = "155eac5d8609a2f110041f8ac3491664cc126354",
 	},
-}, { confirm = false, load = function() end })
+}, {
+	confirm = false,
 
--- 依存プラグインを先に読み込む
+	-- runtimepathに追加せず起動時にも読み込まない
+	load = function() end
+})
+
+-- 依存プラグインを読み込むためのラッパー関数
+-- これがないとvscode-neovimから起動した場合に不要なプラグインが読み込まれる
 local function load_deps(...)
 	local deps = { ... }
 	return function()
