@@ -55,14 +55,17 @@ local highlight_groups = {
 	-- LSPなどの表示
 	MiniStatuslineDevinfo = { fg = 'white', bg = 'purple', bold = true, underline = false },
 
-	-- mini.tablineの設定
-	MiniTablineCurrent = { fg = 'black', bg = '#b8d200', bold = true, underline = true },
-	MiniTablineVisible = { fg = 'white', bg = '#2e3234', bold = true, underline = false },
-	MiniTablineHidden = { fg = 'grey', bg = '#2e3234', bold = false, underline = false },
-	MiniTablineModifiedCurrent = { fg = 'white', bg = 'red', bold = true, underline = true },
-	MiniTablineModifiedVisible = { fg = 'orange', bg = '#2e3234', bold = true, underline = true },
-	MiniTablineModifiedHidden = { fg = 'yellow', bg = '#2e3234', bold = false, underline = true },
-	MiniStatuslineModeOther = { fg = 'white', bg = 'black', bold = true, underline = false },
+	-- simple_tabline (features/bufferline.lua) の設定
+	-- 選択中のバッファ
+	TabLineSel = { fg = 'black', bg = '#b8d200', bold = true, underline = true },
+	-- 非アクティブのバッファ
+	TabLine = { fg = 'grey', bg = '#2e3234', bold = false, underline = false },
+	-- 余白の埋め立て
+	TabLineFill = { fg = 'grey', bg = '#2e3234', bold = false, underline = false },
+	-- 未保存: 選択中
+	TabLineSelMod = { fg = 'white', bg = 'red', bold = true, underline = true },
+	-- 未保存: 非アクティブ
+	TabLineMod = { fg = 'yellow', bg = '#2e3234', bold = false, underline = true },
 
 	-- avanteの設定
 	-- ファイル,コード選択のタイトル

@@ -117,7 +117,7 @@ vim.pack.add({
 	},
 
 	-- hopの設定
-	{ src = "https://github.com/smoka7/hop.nvim", version = vim.version.range("*") },
+	{ src = "https://github.com/smoka7/hop.nvim",            version = vim.version.range("*") },
 
 	-- nvim-colorizerの設定
 	{ src = "https://github.com/norcalli/nvim-colorizer.lua" },
@@ -126,11 +126,10 @@ vim.pack.add({
 	{ src = "https://github.com/echasnovski/mini.pairs" },
 	{ src = "https://github.com/echasnovski/mini.icons" },
 	{ src = "https://github.com/echasnovski/mini.statusline" },
-	{ src = "https://github.com/echasnovski/mini.tabline" },
 	{ src = "https://github.com/echasnovski/mini.surround" },
 
 	-- blink.cmpの設定
-	{ src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
+	{ src = "https://github.com/saghen/blink.cmp",           version = vim.version.range("1.*") },
 
 	-- lsp関連
 	-- mason-lspconfigの設定
@@ -394,18 +393,6 @@ require("lz.n").load({
 		end,
 	},
 
-	-- mini.tablineの設定
-	{
-		"mini.tabline",
-		event = "DeferredUIEnter",
-		after = function()
-			if vim.g.vscode then return end
-			require("mini.tabline").setup({
-				show_icons = false,
-			})
-		end,
-	},
-
 	-- mini.surroundの設定
 	{
 		"mini.surround",
@@ -441,14 +428,6 @@ require("lz.n").load({
 		end,
 	},
 })
-
--- ui2をUIEnterで有効化
--- vim.api.nvim_create_autocmd('UIEnter', {
--- 	once = true,
--- 	callback = function()
--- 		require("plugins.ui2")
--- 	end
--- })
 
 -- キーマップをUIEnterで遅延読み込み
 vim.api.nvim_create_autocmd('UIEnter', {

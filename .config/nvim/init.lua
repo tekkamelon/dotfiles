@@ -23,10 +23,6 @@ local function setup_options()
 		'gzip',
 		'man',
 		'matchit',
-		-- netrwの設定
-		-- 'netrw',
-		-- 'netrwFileHandlers',
-		-- 'netrwPlugin',
 		'netrwSettings',
 		'remote_plugins',
 		'rrhelper',
@@ -142,12 +138,15 @@ local autocmds = {
 		end,
 	} },
 
-	-- キーマップをUIEnterで遅延読み込み
+	-- UIEnterでの遅延読み込み
 	{ 'UIEnter', {
 		pattern = '*',
 		once = true,
 		callback = function()
+			-- キーマップ
 			require('keymaps.general')
+			-- バッファライン
+			require('features.bufferline')
 		end,
 	} },
 
