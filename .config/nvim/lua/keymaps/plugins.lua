@@ -52,9 +52,6 @@ M.setup_neovim = function()
 		{ { 'n', 'v' }, '<C-k>',      '<Plug>(edgemotion-k)' },
 		{ { 'n', 'v' }, '<C-Up>',     '<Plug>(edgemotion-k)' },
 
-		-- jumpcursor
-		{ { 'n', 'v' }, '<leader>h',  '<Plug>(jumpcursor-jump)' },
-
 		-- 組み込みのコメントトグル (gcc / gc)
 		-- コメントアウト (ノーマルモードは行, ビジュアルモードは選択範囲)
 		{ 'n',          '<leader>g',  'gcc',                                                                                   { remap = true } },
