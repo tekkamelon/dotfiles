@@ -96,10 +96,10 @@ vim.pack.add({
 	{ src = "https://github.com/HakonHarnes/img-clip.nvim" },
 
 	-- avanteの設定
-	-- 以前の環境で導入済みのリビジョン (v0.0.29) を固定
+	-- get_content_linesの修正 (e2303e3) を含む最新へ追従
 	{
 		src = "https://github.com/avante-corp/avante.nvim",
-		version = "61f38b6d83c632d8778407993664809889c5511b",
+		version = "ca06d157279e658a3c585750dc1c92711b7bb1ba",
 	},
 
 	-- hlchunkの設定

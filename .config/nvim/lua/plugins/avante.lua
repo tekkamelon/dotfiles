@@ -157,9 +157,6 @@ require('avante').setup {
 	shortcuts = shortcuts,
 }
 
--- ACPでpiを呼び出した際にヒストリー関連のエラーが出ないようにする
-require("plugins.avante_pi_history").setup()
-
 -- ACP の設定項目の選択肢を組み立てる処理を修正
 -- pi,dsh用の設定,これがないとモデルを選択できない
 require("plugins.avante_acp_patch")
