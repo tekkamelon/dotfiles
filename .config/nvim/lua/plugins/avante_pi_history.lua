@@ -50,10 +50,61 @@ function M.setup()
 	end)
 
 	local Render = require("avante.history.render")
-	local function sanitize_message(message)
-		if type(message) ~= "table" or type(message.acp_tool_call) ~= "table" then
-			return message
+
+	-- pi-acp等は新規ファイルの差分で oldText/newText に空配列 [] を送る事がある.
+	-- vim.json.decode後は table となるため render.lua の vim.splitで落ちる. 文字列へ正規化する.
+	local function coerce_str(value)
+		if type(value) == "string" then return value end
+		if value == nil or value == vim.NIL then return "" end
+		if type(value) == "table" and vim.tbl_isempty(value) then return "" end
+		if type(value) == "table" then
+			local ok, encoded = pcall(vim.json.encode, value)
+			if ok and type(encoded) == "string" then return encoded end
+			return ""
 		end
+		return tostring(value)
+	end
+
+	local function sanitize_content_list(list)
+		if type(list) ~= "table" then return list end
+		for _, item in ipairs(list) do
+			if type(item) == "table" and item.type == "diff" then
+				if item.oldText ~= nil and type(item.oldText) ~= "string" then
+					item.oldText = coerce_str(item.oldText)
+				end
+				if item.newText ~= nil and type(item.newText) ~= "string" then
+					item.newText = coerce_str(item.newText)
+				end
+			end
+		end
+		return list
+	end
+
+	local get_diff_lines = Render.get_diff_lines
+	Render.get_diff_lines = function(old_str, new_str, ...)
+		return get_diff_lines(coerce_str(old_str), coerce_str(new_str), ...)
+	end
+
+	local function sanitize_message(message)
+		if type(message) ~= "table" then return message end
+		-- diffのoldText/newTextがtableの場合に正規化 (保存済み履歴も描画時に修復)
+		if type(message.acp_tool_call) == "table" then
+			sanitize_content_list(message.acp_tool_call.content)
+			local raw_output = message.acp_tool_call.rawOutput
+			if type(raw_output) == "table" then
+				sanitize_content_list(raw_output.content)
+				if type(raw_output.metadata) == "table" then sanitize_content_list(raw_output.metadata.preview) end
+			end
+			local raw_input = message.acp_tool_call.rawInput
+			if type(raw_input) == "table" then
+				for _, key in ipairs({ "oldString", "newString", "oldText", "newText" }) do
+					if raw_input[key] ~= nil and type(raw_input[key]) ~= "string" then
+						raw_input[key] = coerce_str(raw_input[key])
+					end
+				end
+			end
+		end
+		if type(message.acp_tool_call) ~= "table" then return message end
 
 		local raw_input = message.acp_tool_call.rawInput
 		local raw_output = message.acp_tool_call.rawOutput
