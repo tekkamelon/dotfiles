@@ -20,6 +20,8 @@ vim.pack.add({
 	{ src = "https://github.com/nvim-telescope/telescope-ui-select.nvim" },
 	{ src = "https://github.com/rafamadriz/friendly-snippets" },
 	{ src = "https://github.com/Kaiser-Yang/blink-cmp-avante" },
+	{ src = "https://github.com/ColinKennedy/mega.logging" },
+	{ src = "https://github.com/ColinKennedy/mega.cmdparse" },
 }, { confirm = false })
 
 -- avante.nvimのビルドをインストール/更新後に実行する
@@ -258,6 +260,7 @@ require("lz.n").load({
 		-- コマンドモードまたはビジュアルモードへの移行時に起動
 		event = { "ModeChanged *:[cvV\x16]*" },
 		cmd = {
+			"Avante",
 			"AvanteAsk",
 			"AvanteChat",
 			"AvanteChatNew",

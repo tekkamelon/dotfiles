@@ -75,8 +75,8 @@ M.setup_neovim = function()
 		{ { 'n', 'v' }, '<C-k>',      '<Plug>(edgemotion-k)' },
 		{ { 'n', 'v' }, '<C-Up>',     '<Plug>(edgemotion-k)' },
 
-		-- jumpcursor (skanehira/jumpcursor.vim) は現行構成で未導入のため設定しない
-		-- <leader>h はhopに割り当てる
+		-- jumpcursor
+		{ { 'n', 'v' }, '<leader>h',  '<Plug>(jumpcursor-jump)' },
 
 		-- 組み込みのコメントトグル (gcc / gc)
 		-- コメントアウト (ノーマルモードは行, ビジュアルモードは選択範囲)
@@ -121,7 +121,7 @@ M.setup_neovim = function()
 
 		-- avante
 		-- チャットバッファをトグル
-		{ 'n',          '<leader>cc', ':AvanteToggle<CR>' },
+		{ 'n',          '<leader>cc', ':Avante toggle<CR>' },
 		-- プロバイダーを選択
 		-- 選択コールバック内でACPクライアントを停止・破棄し,次回リクエストで再接続させる
 		{ 'n',          '<leader>ap', switch_avante_provider },
@@ -130,7 +130,9 @@ M.setup_neovim = function()
 		-- チャット内容をクリア
 		{ 'n',          '<leader>ar', ':AvanteClear<CR>' },
 
-		-- mini.map (ミニマップ) は現行構成で未導入のため設定しない
+		-- mini.map
+		-- ミニマップをトグル
+		{ 'n',          '<leader>mm', ':lua require("mini.map").toggle()<CR>' },
 
 		-- img-clip
 		-- クリップボードの画像を貼り付ける
