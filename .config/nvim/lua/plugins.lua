@@ -25,24 +25,9 @@ vim.pack.add({
 }, { confirm = false })
 
 -- avante.nvimのビルドをインストール/更新後に実行する
--- build.shは旧リポジトリ名 (yetone/avante.nvim) を参照しており,
--- GitHub APIのリダイレクトを追跡できないため, 実行前に現行のリポジトリ名へ置換する
+-- (.soをcargoで組み立てるため, 更新時は再構築が必要)
 local function build_avante(path)
-	local script = path .. "/build.sh"
-	local patched, lines = pcall(vim.fn.readfile, script)
-	if patched then
-		for i, line in ipairs(lines) do
-			lines[i] = line:gsub('REPO_OWNER="yetone"', 'REPO_OWNER="avante-corp"')
-		end
-		vim.fn.writefile(lines, script)
-	end
-
 	local result = vim.system({ "make" }, { cwd = path }):wait()
-
-	-- 一時的に変更したbuild.shを元に戻す
-	if patched then
-		vim.system({ "git", "-C", path, "checkout", "--", "build.sh" }):wait()
-	end
 
 	return result
 end
