@@ -130,7 +130,6 @@ require('avante').setup {
 	},
 
 	windows = {
-		wrap = true,
 		width = 37,
 		input = {
 			prefix = "> ",
@@ -156,7 +155,3 @@ require('avante').setup {
 
 	shortcuts = shortcuts,
 }
-
--- ACP の設定項目の選択肢を組み立てる処理を修正
--- pi,dsh用の設定,これがないとモデルを選択できない
-require("plugins.avante_acp_patch")
