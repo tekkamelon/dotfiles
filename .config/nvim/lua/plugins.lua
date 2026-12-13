@@ -237,16 +237,6 @@ require("lz.n").load({
 		"avante.nvim",
 		-- コマンドモードまたはビジュアルモードへの移行時に起動
 		event = { "ModeChanged *:[cvV\x16]*" },
-		cmd = {
-			"Avante",
-			"AvanteAsk",
-			"AvanteChat",
-			"AvanteChatNew",
-			"AvanteToggle",
-			"AvanteModels",
-			"AvanteSwitchProvider",
-			"AvanteClear",
-		},
 		before = load_deps("nvim-treesitter", "mini.icons", "fzf-lua"),
 		after = function()
 			require("plugins.avante")
