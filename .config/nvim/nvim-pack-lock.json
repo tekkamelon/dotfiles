@@ -14,10 +14,6 @@
       "src": "https://github.com/saghen/blink.cmp",
       "version": "1.0.0 - 2.0.0"
     },
-    "eyeliner.nvim": {
-      "rev": "8f197eb30cecdf4c2cc9988a5eecc6bc34c0c7d6",
-      "src": "https://github.com/jinh0/eyeliner.nvim"
-    },
     "friendly-snippets": {
       "rev": "7a1c9f7897a4eb078b157a04c7af81e5869215b1",
       "src": "https://github.com/rafamadriz/friendly-snippets"
@@ -30,11 +26,6 @@
     "hlchunk.nvim": {
       "rev": "4ddc056e4ca45f1c7dc6aa21935df710b263b1aa",
       "src": "https://github.com/shellRaining/hlchunk.nvim"
-    },
-    "hop.nvim": {
-      "rev": "08ddca799089ab96a6d1763db0b8adc5320bf050",
-      "src": "https://github.com/smoka7/hop.nvim",
-      "version": ">=0.0.0"
     },
     "img-clip.nvim": {
       "rev": "99848daf801789dbebe2192b475eb887d375002c",

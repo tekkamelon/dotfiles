@@ -88,7 +88,7 @@ curl -sL https://github.com/tree-sitter/tree-sitter/releases/download/v0.26.13/t
 - リポジトリ内の `nvim-pack-lock.json` は lz.n 導入前のスナップショットで、実環境の内容と一致していない。配備後に `diff` で差分を確認し、必要なら実環境側の内容で更新する
 - リビジョン固定をしているもの
     - `noice.nvim`, `avante.nvim` (v0.0.29), `gitsigns.nvim`, `mason-lspconfig.nvim` は導入済みコミットを固定
-    - `hop.nvim`, `blink.cmp` はバージョン範囲で指定
+    - `blink.cmp` はバージョン範囲で指定
 
 ### lz.n
 
@@ -120,13 +120,12 @@ curl -sL https://github.com/tree-sitter/tree-sitter/releases/download/v0.26.13/t
 | `toggleterm.nvim` | `:ToggleTerm*` | `lua/plugins.lua` 内で `setup({})` |
 | `noice.nvim` | `DeferredUIEnter` | `lua/plugins/noice.lua` |
 | `telescope.nvim` | `:Telescope*` | `lua/plugins/telescope.lua` |
-| `eyeliner.nvim` | キー押下 (`h j k l f w b e ge`) | `lua/plugins.lua` 内で `setup` |
+| `flash.nvim` | `DeferredUIEnter`, `<leader>h` | `lua/plugins.lua` 内で `setup` |
 | `img-clip.nvim` | `:PasteImage` | `lua/plugins/img-clip.lua` |
 | `avante.nvim` | `ModeChanged *:[cvV]`, `:Avante*` | `lua/plugins/avante.lua` |
 | `hlchunk.nvim` | `BufReadPost`, `BufNewFile` | `lua/plugins/hlchunk.lua` |
 | `render-markdown.nvim` | ft `markdown`, `vimwiki`, `Avante` | `lua/plugins/render-markdown.lua` |
 | `gitsigns.nvim` | `BufReadPost`, `BufNewFile` | `lua/plugins.lua` 内で `setup` |
-| `hop.nvim` | `:Hop*` | `lua/plugins.lua` 内で `setup` |
 | `nvim-colorizer.lua` | `:Colorizer*` | なし |
 | `mini.pairs` | `InsertEnter` | `lua/plugins.lua` 内で `setup` |
 | `mini.icons` | `before` からの明示読み込み | `lua/plugins.lua` 内で `setup` |
@@ -215,7 +214,7 @@ curl -sL https://github.com/tree-sitter/tree-sitter/releases/download/v0.26.13/t
 | n | `<leader>fl` / `<leader>fH` | コマンド / コマンド履歴 |
 | n | `<leader>tt` / `<leader>tv` / `<leader>tf` | ターミナル (下 20 行 / 右 60 桁 / フロート) |
 | n, v | `<leader>ts` | 現在行 / 選択範囲をターミナルへ送る |
-| n | `<leader>h` | `HopAnywhereMW` |
+| n | `<leader>h` | flash.nvim `jump()` (multi_window) |
 | n | `<leader>cc` / `<leader>ar` | avante チャットのトグル / 履歴クリア |
 | n | `<leader>ap` / `<leader>aP` | avante プロバイダ選択 / モデル選択 |
 | n | `<leader>p` | クリップボードの画像を貼り付け |
@@ -226,7 +225,7 @@ curl -sL https://github.com/tree-sitter/tree-sitter/releases/download/v0.26.13/t
 補足。
 
 - `<leader>ap` は `AvanteSwitchProvider` を直接叩かず、`vim.ui.select` のコールバック内で旧 ACP クライアントの停止とセッション ID の破棄まで行う。コマンド連結では選択 UI と衝突するため
-- `<leader>h` は hop (`HopAnywhereMW`) のみに割り当てる。旧構成の jumpcursor は現行構成で導入していないため設定しない
+- `<leader>h` は flash.nvim の `jump()` (multi_window) のみに割り当てる。旧構成の jumpcursor は現行構成で導入していないため設定しない
 - ミニマップのトグル (`<leader>mm`) は `mini.map` を導入していないため設定しない
 
 ## 外観
@@ -244,7 +243,7 @@ curl -sL https://github.com/tree-sitter/tree-sitter/releases/download/v0.26.13/t
 - `after/plugin/after_set.lua` で以下を設定
     - `CursorLine` をアンダーラインに
     - `Pmenu` / `PmenuSel` を colorscheme 別に上書き
-    - `Eyeliner*`, `MiniStatusline*`, `MiniTabline*`, `Avante*`, `ComplHint*` の配色
+    - `StatusLineMode*`, `StatusLineLsp`, `TabLine*`, `Avante*`, `ComplHint*` の配色
     - 全 filetype で `formatoptions-=ro` (改行時の自動コメント継続を無効化)
 
 ## ファイルタイプとテンプレート

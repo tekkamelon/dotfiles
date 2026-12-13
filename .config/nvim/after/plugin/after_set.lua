@@ -43,9 +43,7 @@ end
 
 -- ハイライト設定をテーブルで一括管理
 local highlight_groups = {
-	-- eyelinerの設定
-	EyelinerPrimary = { fg = 'red', bold = true, underline = true },
-	EyelinerSecondary = { fg = 'orange', bold = true, underline = true },
+	-- flash.nvim は自身のハイライトグループ (FlashMatch 等) を使用するため定義なし
 
 	-- ステータスライン (features/statusline.lua) のモード表示
 	StatusLineModeNormal = { fg = 'black', bg = '#b8d200', bold = true, underline = true },

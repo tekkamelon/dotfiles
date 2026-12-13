@@ -89,9 +89,9 @@ M.setup_neovim = function()
 		{ 'n',          '<leader>ts', ':ToggleTermSendCurrentLine<CR>' },
 		{ 'v',          '<leader>ts', ':ToggleTermSendVisualLines<CR>' },
 
-		-- hop
-		-- 全ウィンドウのすべての文字にラベルを付ける
-		{ 'n',          '<leader>h',  ':HopAnywhereMW<CR>' },
+		-- flash.nvim
+		-- 全ウィンドウのすべての文字にラベルを付ける (hop の代替)
+		{ 'n',          '<leader>h', function() require('flash').jump({ search = { multi_window = true } }) end },
 
 		-- avante
 		-- チャットバッファをトグル

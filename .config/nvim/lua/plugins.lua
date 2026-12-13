@@ -74,8 +74,8 @@ vim.pack.add({
 	-- fzf-luaの設定
 	{ src = "https://github.com/ibhagwan/fzf-lua" },
 
-	-- eyelinerの設定
-	{ src = "https://github.com/jinh0/eyeliner.nvim" },
+	-- flash.nvimの設定 (eyeliner + hop の代替)
+	{ src = "https://github.com/folke/flash.nvim" },
 
 	-- img-clipの設定
 	{ src = "https://github.com/HakonHarnes/img-clip.nvim" },
@@ -99,9 +99,6 @@ vim.pack.add({
 		src = "https://github.com/lewis6991/gitsigns.nvim",
 		version = "0cb5a7753d3c4b8e9cfdc9d88d9110cb8d4b1544",
 	},
-
-	-- hopの設定
-	{ src = "https://github.com/smoka7/hop.nvim",          version = vim.version.range("*") },
 
 	-- mini.nvimのモジュール
 	{ src = "https://github.com/echasnovski/mini.pairs" },
@@ -212,13 +209,25 @@ require("lz.n").load({
 		end,
 	},
 
-	-- eyelinerの設定
+	-- flash.nvimの設定 (eyeliner + hop の代替)
 	{
-		"eyeliner.nvim",
-		keys = { "h", "j", "k", "l", "f", "w", "b", "e", "ge" },
+		"flash.nvim",
+		event = "DeferredUIEnter",
 		after = function()
-			require("eyeliner").setup({
-				highlight_on_key = false,
+			if vim.g.vscode then return end
+			require("flash").setup({
+				-- hop の単一文字ラベルに合わせたホーム行優先のラベル順
+				labels = "zxcvbqwertyuiopasdfghjkl",
+				modes = {
+					-- f/F/t/T の強調表示 (eyeliner の代替)
+					char = {
+						enabled = true,
+						keys = { "f", "F", "t", "T" },
+						highlight = { backdrop = true },
+					},
+					-- `/` 検索時のジャンプラベルは既定のまま (無効)
+					search = { enabled = false },
+				},
 			})
 		end,
 	},
@@ -281,26 +290,7 @@ require("lz.n").load({
 		end,
 	},
 
-	-- hopの設定
-	{
-		"hop.nvim",
-		cmd = {
-			"HopChar1",
-			"HopChar2",
-			"HopWord",
-			"HopLine",
-			"HopLineStart",
-			"HopAnywhere",
-			"HopAnywhereMW",
-			"HopVertical",
-			"HopPattern",
-		},
-		after = function()
-			require("hop").setup({
-				keys = "zxcvbqwertyuiopasdfghjkl",
-			})
-		end,
-	},
+	-- hop は削除済み (flash.nvim の jump に置換, キーマップは keymaps/plugins.lua を参照)
 
 	-- mini.nvimのモジュール
 	-- mini.pairsの設定
