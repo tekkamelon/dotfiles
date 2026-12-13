@@ -15,9 +15,8 @@ vim.pack.add({
 -- 起動時にsetupを必要としない依存関係用プラグインはvim.packで管理
 -- runtimepathに追加するだけで, plugin/以下のスクリプトは読み込まない
 vim.pack.add({
-	{ src = "https://github.com/nvim-lua/plenary.nvim" },
+	-- { src = "https://github.com/nvim-lua/plenary.nvim" },
 	{ src = "https://github.com/MunifTanjim/nui.nvim" },
-	{ src = "https://github.com/nvim-telescope/telescope-ui-select.nvim" },
 	{ src = "https://github.com/rafamadriz/friendly-snippets" },
 	{ src = "https://github.com/Kaiser-Yang/blink-cmp-avante" },
 	{ src = "https://github.com/ColinKennedy/mega.logging" },
@@ -73,8 +72,8 @@ vim.pack.add({
 		version = "0427460c2d7f673ad60eb02b35f5e9926cf67c59",
 	},
 
-	-- telescopeの設定
-	{ src = "https://github.com/nvim-telescope/telescope.nvim" },
+	-- fzf-luaの設定
+	{ src = "https://github.com/ibhagwan/fzf-lua" },
 
 	-- eyelinerの設定
 	{ src = "https://github.com/jinh0/eyeliner.nvim" },
@@ -207,15 +206,14 @@ require("lz.n").load({
 		end,
 	},
 
-	-- telescopeの設定
+	-- fzf-luaの設定
 	{
-		"telescope.nvim",
+		"fzf-lua",
 		cmd = {
-			"Telescope",
-			"TelescopeAvanteProvider",
+			"FzfLua",
 		},
 		after = function()
-			require("plugins.telescope")
+			require("plugins.fzf-lua")
 		end,
 	},
 
@@ -254,7 +252,7 @@ require("lz.n").load({
 			"AvanteSwitchProvider",
 			"AvanteClear",
 		},
-		before = load_deps("nvim-treesitter", "mini.icons", "telescope.nvim"),
+		before = load_deps("nvim-treesitter", "mini.icons", "fzf-lua"),
 		after = function()
 			require("plugins.avante")
 		end,

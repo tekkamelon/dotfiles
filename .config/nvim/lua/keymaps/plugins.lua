@@ -61,24 +61,24 @@ M.setup_neovim = function()
 		-- ビジュアルモード時にコマンドを表示
 		{ 'v',          '<leader>e',  ':Partedit -opener new -filetype ' },
 
-		-- telescope
+		-- fzf-lua
 		-- 隠しファイルを含めず検索
-		{ 'n',          '<leader>ff', ':Telescope find_files hidden=false previewer=false theme=get_dropdown<CR>' },
+		{ 'n',          '<leader>ff', ':FzfLua files hidden=false previewer=false<CR>' },
 		-- 隠しファイルを含め検索
-		{ 'n',          '<leader>fh', ':Telescope find_files hidden=true previewer=false theme=get_dropdown<CR>' },
+		{ 'n',          '<leader>fh', ':FzfLua files hidden=true previewer=false<CR>' },
 		-- バッファを検索
-		{ 'n',          '<leader>fb', ':Telescope buffers previewer=false theme=get_dropdown<CR>' },
+		{ 'n',          '<leader>fb', ':FzfLua buffers previewer=false<CR>' },
 		-- レジスタ一覧を検索
-		{ 'n',          '<leader>fr', ':Telescope registers<CR>' },
+		{ 'n',          '<leader>fr', ':FzfLua registers<CR>' },
 		-- ファイル内文字列を検索
 		-- "$ sudo apt install ripgrep -y"で使用可能
-		{ 'n',          '<leader>fg', ':Telescope live_grep hidden=true previewer=true theme=get_dropdown<CR>' },
+		{ 'n',          '<leader>fg', ':FzfLua live_grep hidden=true<CR>' },
 		-- カレントバッファ内文字列を検索
-		{ 'n',          '<leader>fc', ':Telescope current_buffer_fuzzy_find hidden=true previewer=true theme=get_dropdown<CR>' },
+		{ 'n',          '<leader>fc', ':FzfLua blines<CR>' },
 		-- コマンドを検索
-		{ 'n',          '<leader>fl', ':Telescope commands hidden=false previewer=false<CR>' },
+		{ 'n',          '<leader>fl', ':FzfLua commands<CR>' },
 		-- コマンド履歴
-		{ 'n',          '<leader>fH', ':Telescope command_history theme=get_dropdown<CR>' },
+		{ 'n',          '<leader>fH', ':FzfLua command_history<CR>' },
 
 		-- toggleterm
 		-- 下方,右側,フロートウィンドウのターミナルのトグル

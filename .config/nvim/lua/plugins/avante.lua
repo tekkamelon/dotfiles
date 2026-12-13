@@ -150,7 +150,7 @@ require('avante').setup {
 	},
 
 	selector = {
-		provider = "telescope",
+		provider = "fzf_lua",
 	},
 
 	shortcuts = shortcuts,
