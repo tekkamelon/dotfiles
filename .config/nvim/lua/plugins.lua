@@ -108,9 +108,9 @@ vim.pack.add({
 	{ src = "https://github.com/norcalli/nvim-colorizer.lua" },
 
 	-- mini.nvimのモジュール
+	-- mini.statuslineは削除 (features/statusline.lua の標準 'statusline' に置換済み)
 	{ src = "https://github.com/echasnovski/mini.pairs" },
 	{ src = "https://github.com/echasnovski/mini.icons" },
-	{ src = "https://github.com/echasnovski/mini.statusline" },
 	{ src = "https://github.com/echasnovski/mini.surround" },
 
 	-- blink.cmpの設定
@@ -372,17 +372,7 @@ require("lz.n").load({
 		end,
 	},
 
-	-- mini.statuslineの設定
-	{
-		"mini.statusline",
-		event = "DeferredUIEnter",
-		after = function()
-			if vim.g.vscode then return end
-			require("mini.statusline").setup({
-				use_icons = false,
-			})
-		end,
-	},
+	-- mini.statuslineは削除済み (features/statusline.lua の標準 'statusline' に置換)
 
 	-- mini.surroundの設定
 	{

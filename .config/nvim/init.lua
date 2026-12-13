@@ -147,6 +147,8 @@ local autocmds = {
 			require('keymaps.general')
 			-- バッファライン
 			require('features.bufferline')
+			-- ステータスライン (mini.statusline の代替)
+			require('features.statusline')
 		end,
 	} },
 

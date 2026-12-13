@@ -131,7 +131,7 @@ curl -sL https://github.com/tree-sitter/tree-sitter/releases/download/v0.26.13/t
 | `mini.pairs` | `InsertEnter` | `lua/plugins.lua` 内で `setup` |
 | `mini.icons` | `before` からの明示読み込み | `lua/plugins.lua` 内で `setup` |
 | `blink.cmp` | `InsertEnter` | `lua/plugins/blink-cmp.lua` |
-| `mini.statusline` | `DeferredUIEnter` | `lua/plugins.lua` 内で `setup` |
+| (標準 'statusline') | `UIEnter` | `lua/features/statusline.lua` |
 | `mini.tabline` | `DeferredUIEnter` | `lua/plugins.lua` 内で `setup` |
 | `mini.surround` | `ModeChanged *:[vV]` | `lua/plugins.lua` 内で `setup` |
 | `mason-lspconfig.nvim` | `BufReadPost`, `BufNewFile` | `lua/plugins/mason-lsp.lua` |
