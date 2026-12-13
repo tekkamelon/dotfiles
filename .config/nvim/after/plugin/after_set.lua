@@ -48,14 +48,13 @@ local highlight_groups = {
 	EyelinerSecondary = { fg = 'orange', bold = true, underline = true },
 
 	-- ステータスライン (features/statusline.lua) のモード表示
-	-- 旧 mini.statusline の MiniStatuslineMode* / MiniStatuslineDevinfo を置換
 	StatusLineModeNormal = { fg = 'black', bg = '#b8d200', bold = true, underline = true },
 	StatusLineModeInsert = { fg = 'white', bg = '#0981D1', bold = true, underline = true },
 	StatusLineModeVisual = { fg = 'white', bg = 'darkorange', bold = true, underline = true },
 	StatusLineModeCommand = { fg = 'white', bg = '#00aaaa', bold = true, underline = true },
 	StatusLineModeReplace = { fg = 'white', bg = '#c00000', bold = true, underline = true },
 	-- LSPクライアント数表示
-	StatusLineLsp = { fg = '#7dcfff', bold = true },
+	StatusLineLsp = { fg = 'white', bg = '#800080', bold = true },
 
 	-- simple_tabline (features/bufferline.lua) の設定
 	-- 選択中のバッファ
