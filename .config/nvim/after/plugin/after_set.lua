@@ -47,13 +47,13 @@ local highlight_groups = {
 	EyelinerPrimary = { fg = 'red', bold = true, underline = true },
 	EyelinerSecondary = { fg = 'orange', bold = true, underline = true },
 
-	-- mini.statuslineの設定
-	MiniStatuslineModeNormal = { fg = 'black', bg = '#b8d200', bold = true, underline = true },
-	MiniStatuslineModeInsert = { fg = 'white', bg = '#0981D1', bold = true, underline = true },
-	MiniStatuslineModeVisual = { fg = 'white', bg = 'darkorange', bold = true, underline = true },
-	MiniStatuslineModeCommand = { fg = 'white', bg = '#00aaaa', bold = true, underline = true },
-	-- LSPなどの表示
-	MiniStatuslineDevinfo = { fg = 'white', bg = 'purple', bold = true, underline = false },
+	-- ステータスライン (features/statusline.lua) のモード表示
+	-- 旧 mini.statusline の MiniStatuslineMode* / MiniStatuslineDevinfo を置換
+	StatusLineModeNormal = { fg = 'black', bg = '#b8d200', bold = true, underline = true },
+	StatusLineModeInsert = { fg = 'white', bg = '#0981D1', bold = true, underline = true },
+	StatusLineModeVisual = { fg = 'white', bg = 'darkorange', bold = true, underline = true },
+	StatusLineModeCommand = { fg = 'white', bg = '#00aaaa', bold = true, underline = true },
+	StatusLineModeReplace = { fg = 'white', bg = '#c00000', bold = true, underline = true },
 
 	-- simple_tabline (features/bufferline.lua) の設定
 	-- 選択中のバッファ

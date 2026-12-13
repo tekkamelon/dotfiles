@@ -12,6 +12,28 @@ local wo = vim.wo
 -- (vim.diagnostic.count() は診断が無いバッファで空テーブルを返す)
 local empty = {}
 
+-- 現在のモードを短いラベルとハイライトグループへ変換する
+-- (after/plugin/after_set.lua で定義する StatusLineMode* グループを使用)
+local mode_map = {
+	n = { "NORMAL", "StatusLineModeNormal" },
+	no = { "N-PENDING", "StatusLineModeNormal" },
+	i = { "INSERT", "StatusLineModeInsert" },
+	ic = { "INSERT", "StatusLineModeInsert" },
+	ix = { "INSERT", "StatusLineModeInsert" },
+	v = { "VISUAL", "StatusLineModeVisual" },
+	V = { "V-LINE", "StatusLineModeVisual" },
+	["\22"] = { "V-BLOCK", "StatusLineModeVisual" },
+	s = { "SELECT", "StatusLineModeVisual" },
+	S = { "S-LINE", "StatusLineModeVisual" },
+	["\19"] = { "S-BLOCK", "StatusLineModeVisual" },
+	R = { "REPLACE", "StatusLineModeReplace" },
+	Rc = { "REPLACE", "StatusLineModeReplace" },
+	Rx = { "REPLACE", "StatusLineModeReplace" },
+	Rv = { "V-REPLACE", "StatusLineModeReplace" },
+	c = { "COMMAND", "StatusLineModeCommand" },
+	t = { "TERMINAL", "StatusLineModeCommand" },
+}
+
 -- 現在のウィンドウ/バッファの情報をステータスライン文字列に組み立てる
 function _G.simple_statusline()
 	local win = vim.g.actual_curwin or api.nvim_get_current_win()
@@ -50,7 +72,13 @@ function _G.simple_statusline()
 	local encoding = bo[buf].fileencoding ~= "" and bo[buf].fileencoding or vim.o.encoding
 	local fileformat = bo[buf].fileformat
 
-	-- 左側: パス + フラグ
+	-- 左側: モード表示 + パス + フラグ
+	-- 現在ウィンドウでなければモードは表示せず、非アクティブ表示に切り替える
+	local is_current = (win == api.nvim_get_current_win())
+	local mode = mode_map[api.nvim_get_mode().mode] or { "NORMAL", "StatusLineModeNormal" }
+	if is_current then
+		parts[#parts + 1] = "%#" .. mode[2] .. "# " .. mode[1] .. " "
+	end
 	parts[#parts + 1] = "%#StatusLine# " .. filepath .. " "
 	if flags ~= "" then
 		parts[#parts + 1] = "%#WarningMsg#" .. flags .. "%* "
