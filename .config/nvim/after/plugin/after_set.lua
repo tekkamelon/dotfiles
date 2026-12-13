@@ -54,6 +54,8 @@ local highlight_groups = {
 	StatusLineModeVisual = { fg = 'white', bg = 'darkorange', bold = true, underline = true },
 	StatusLineModeCommand = { fg = 'white', bg = '#00aaaa', bold = true, underline = true },
 	StatusLineModeReplace = { fg = 'white', bg = '#c00000', bold = true, underline = true },
+	-- LSPクライアント数表示
+	StatusLineLsp = { fg = '#7dcfff', bold = true },
 
 	-- simple_tabline (features/bufferline.lua) の設定
 	-- 選択中のバッファ

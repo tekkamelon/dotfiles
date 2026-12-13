@@ -72,12 +72,23 @@ function _G.simple_statusline()
 	local encoding = bo[buf].fileencoding ~= "" and bo[buf].fileencoding or vim.o.encoding
 	local fileformat = bo[buf].fileformat
 
-	-- 左側: モード表示 + パス + フラグ
+	-- 左側: モード表示 + LSPクライアント数 + 診断情報 + パス + フラグ
 	-- 現在ウィンドウでなければモードは表示せず、非アクティブ表示に切り替える
 	local is_current = (win == api.nvim_get_current_win())
 	local mode = mode_map[api.nvim_get_mode().mode] or { "NORMAL", "StatusLineModeNormal" }
 	if is_current then
 		parts[#parts + 1] = "%#" .. mode[2] .. "# " .. mode[1] .. " "
+
+		-- LSPクライアント数 (モードと診断情報の間に表示)
+		local lsp_count = #vim.lsp.get_clients({ bufnr = buf })
+		if lsp_count > 0 then
+			parts[#parts + 1] = "%#StatusLineLsp# LSP:" .. lsp_count .. " "
+		end
+
+		-- LSP診断情報 (診断があるバッファのみ)
+		if next(vim.diagnostic.count(buf)) ~= empty then
+			parts[#parts + 1] = "%#StatusLine# " .. vim.diagnostic.status(buf) .. " "
+		end
 	end
 	parts[#parts + 1] = "%#StatusLine# " .. filepath .. " "
 	if flags ~= "" then
@@ -100,11 +111,7 @@ function _G.simple_statusline()
 		parts[#parts + 1] = "◐ "
 	end
 
-	-- 診断情報 (診断があるバッファのみ)
-	if next(vim.diagnostic.count(buf)) ~= empty then
-		parts[#parts + 1] = vim.diagnostic.status(buf) .. " "
-	end
-
+	-- (診断情報はモードの右横に表示)
 	-- ファイルタイプ / エンコーディング / 改行コード
 	parts[#parts + 1] = filetype .. " "
 	parts[#parts + 1] = encoding .. "[" .. fileformat .. "] "
