@@ -15,7 +15,6 @@ vim.pack.add({
 -- 起動時にsetupを必要としない依存関係用プラグインはvim.packで管理
 -- runtimepathに追加するだけで, plugin/以下のスクリプトは読み込まない
 vim.pack.add({
-	-- { src = "https://github.com/nvim-lua/plenary.nvim" },
 	{ src = "https://github.com/MunifTanjim/nui.nvim" },
 	{ src = "https://github.com/rafamadriz/friendly-snippets" },
 	{ src = "https://github.com/Kaiser-Yang/blink-cmp-avante" },
@@ -102,19 +101,15 @@ vim.pack.add({
 	},
 
 	-- hopの設定
-	{ src = "https://github.com/smoka7/hop.nvim",            version = vim.version.range("*") },
-
-	-- nvim-colorizerの設定
-	{ src = "https://github.com/norcalli/nvim-colorizer.lua" },
+	{ src = "https://github.com/smoka7/hop.nvim",          version = vim.version.range("*") },
 
 	-- mini.nvimのモジュール
-	-- mini.statuslineは削除 (features/statusline.lua の標準 'statusline' に置換済み)
 	{ src = "https://github.com/echasnovski/mini.pairs" },
 	{ src = "https://github.com/echasnovski/mini.icons" },
 	{ src = "https://github.com/echasnovski/mini.surround" },
 
 	-- blink.cmpの設定
-	{ src = "https://github.com/saghen/blink.cmp",           version = vim.version.range("1.*") },
+	{ src = "https://github.com/saghen/blink.cmp",         version = vim.version.range("1.*") },
 
 	-- lsp関連
 	-- mason-lspconfigの設定
@@ -315,17 +310,6 @@ require("lz.n").load({
 				keys = "zxcvbqwertyuiopasdfghjkl",
 			})
 		end,
-	},
-
-	-- nvim-colorizerの設定
-	{
-		"nvim-colorizer.lua",
-		cmd = {
-			"ColorizerAttachToBuffer",
-			"ColorizerDetachFromBuffer",
-			"ColorizerReloadAllBuffers",
-			"ColorizerToggle",
-		},
 	},
 
 	-- mini.nvimのモジュール
