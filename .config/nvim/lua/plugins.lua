@@ -235,6 +235,7 @@ require("lz.n").load({
 		end,
 	},
 
+
 	-- render-markdownの設定
 	{
 		"render-markdown.nvim",
@@ -252,15 +253,7 @@ require("lz.n").load({
 	{
 		"hop.nvim",
 		cmd = {
-			"HopChar1",
-			"HopChar2",
-			"HopWord",
-			"HopLine",
-			"HopLineStart",
-			"HopAnywhere",
 			"HopAnywhereMW",
-			"HopVertical",
-			"HopPattern",
 		},
 		after = function()
 			require("hop").setup({
@@ -277,10 +270,9 @@ require("lz.n").load({
 		after = function()
 			require("mini.pairs").setup({
 				mappings = {
-					-- "<>"の設定
-					["<"] = { action = "open", pair = "<>", neigh_pattern = "[^\\]." },
-					[">"] = { action = "close", pair = "<>", neigh_pattern = "[^\\]." },
-					-- "「」"の設定
+					--全角カギカッコの設定
+					["『"] = { action = "open", pair = "『』", neigh_pattern = "[^\\]." },
+					["』"] = { action = "close", pair = "『』", neigh_pattern = "[^\\]." },
 					["「"] = { action = "open", pair = "「」", neigh_pattern = "[^\\]." },
 					["」"] = { action = "close", pair = "「」", neigh_pattern = "[^\\]." },
 				},
@@ -312,7 +304,6 @@ require("lz.n").load({
 			require("plugins.blink-cmp")
 		end,
 	},
-
 
 	-- mini.diffの設定
 	{
