@@ -93,23 +93,17 @@ vim.pack.add({
 	-- render-markdownの設定
 	{ src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
 
-	-- gitsignsの設定
-	-- 以前の環境で導入済みのリビジョンを固定
-	{
-		src = "https://github.com/lewis6991/gitsigns.nvim",
-		version = "0cb5a7753d3c4b8e9cfdc9d88d9110cb8d4b1544",
-	},
-
 	-- hopの設定
-	{ src = "https://github.com/smoka7/hop.nvim",          version = vim.version.range("*") },
+	{ src = "https://github.com/smoka7/hop.nvim",                          version = vim.version.range("*") },
 
 	-- mini.nvimのモジュール
 	{ src = "https://github.com/echasnovski/mini.pairs" },
 	{ src = "https://github.com/echasnovski/mini.icons" },
 	{ src = "https://github.com/echasnovski/mini.surround" },
+	{ src = "https://github.com/nvim-mini/mini.diff" },
 
 	-- blink.cmpの設定
-	{ src = "https://github.com/saghen/blink.cmp",         version = vim.version.range("1.*") },
+	{ src = "https://github.com/saghen/blink.cmp",                         version = vim.version.range("1.*") },
 
 	-- lsp関連
 	-- mason-lspconfigの設定
@@ -265,22 +259,6 @@ require("lz.n").load({
 		end,
 	},
 
-	-- gitsignsの設定
-	{
-		"gitsigns.nvim",
-		event = { "BufReadPost", "BufNewFile" },
-		after = function()
-			-- vscode以外から起動した場合に真
-			if vim.g.vscode then return end
-			require("gitsigns").setup({
-				signs = {
-					change = { text = ">>" },
-				},
-				numhl = true,
-			})
-		end,
-	},
-
 	-- hopの設定
 	{
 		"hop.nvim",
@@ -346,7 +324,25 @@ require("lz.n").load({
 		end,
 	},
 
-	-- mini.statuslineは削除済み (features/statusline.lua の標準 'statusline' に置換)
+
+	-- mini.diffの設定
+	{
+		"mini.diff",
+		event = { "BufReadPost", "BufNewFile" },
+		after = function()
+			if vim.g.vscode then return end
+			require("mini.diff").setup({
+				view = {
+					style = "sign",
+					signs = {
+						add = "+",
+						change = ">>",
+						delete = "-"
+					},
+				},
+			})
+		end,
+	},
 
 	-- mini.surroundの設定
 	{
