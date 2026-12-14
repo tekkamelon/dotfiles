@@ -9,7 +9,7 @@ vim.api.nvim_create_autocmd('FileType', { pattern = '*', command = 'setlocal for
 local nvim_set_hl = vim.api.nvim_set_hl
 local colors_name = vim.g.colors_name
 
--- カラースキームのハイライトグループから色を取得する
+-- カラースキームのハイライトグループから色を取得
 -- (link = false でリンク先の実色を解決し, 24bit整数で返す)
 local function hl_color(group, attr)
 	local hl = vim.api.nvim_get_hl(0, { name = group, link = false, create = false })
@@ -17,7 +17,7 @@ local function hl_color(group, attr)
 end
 
 -- 候補グループの先頭から順に色を探し, 最初に見つかった値を返す
--- (カラースキームによって色の割り当てが異なるため複数の候補から解決する)
+-- (カラースキームによって色の割り当てが異なるため複数の候補から解決)
 local function pick_color(candidates, attr)
 	for _, group in ipairs(candidates) do
 		local color = hl_color(group, attr)
@@ -28,7 +28,7 @@ local function pick_color(candidates, attr)
 	return nil
 end
 
--- 現在のカラースキームから取得した色でハイライトを一括適用する
+-- 現在のカラースキームから取得した色でハイライトを一括適用
 local function apply_highlights()
 	-- カーソルラインをアンダーラインに設定
 	nvim_set_hl(0, 'CursorLine', { underline = true })
@@ -37,7 +37,7 @@ local function apply_highlights()
 	local search_fg = hl_color('Search', 'fg')
 
 	-- ハイライト設定をテーブルで一括管理
-	-- 色は現在のカラースキームのグループから取得する
+	-- 色は現在のカラースキームのグループから取得
 	-- ('fg'/'bg'という文字列はNormalグループの前景色/背景色の別名)
 	local highlight_groups = {
 
@@ -47,8 +47,8 @@ local function apply_highlights()
 		PmenuSel = { fg = search_fg, bg = hl_color('Search', 'bg') },
 
 		-- eyelinerの設定
-		EyelinerPrimary = { fg = pick_color({ 'DiagnosticError', 'WarningMsg' }, 'fg'), bold = true, underline = true },
-		EyelinerSecondary = { fg = hl_color('DiagnosticWarn', 'fg'), bold = true, underline = true },
+		EyelinerPrimary = { fg = 'red', bold = true, underline = true },
+		EyelinerSecondary = { fg = 'orange', bold = true, underline = true },
 
 		-- ステータスライン (features/statusline.lua) のモード表示
 		StatusLineModeNormal = { fg = search_fg, bg = hl_color('MoreMsg', 'fg'), bold = true, underline = true },
@@ -70,25 +70,11 @@ local function apply_highlights()
 		TabLineSelMod = { fg = search_fg, bg = pick_color({ 'WarningMsg', 'DiagnosticError' }, 'fg'), bold = true, underline = true },
 		-- 未保存: 非アクティブ
 		TabLineMod = { fg = hl_color('DiagnosticWarn', 'fg'), bg = 'bg', bold = false, underline = true },
-
-		-- avanteの設定
-		-- ファイル,コード選択のタイトル
-		AvanteSubtitle = { fg = search_fg, bg = hl_color('String', 'fg'), bold = true, underline = true },
-		-- プロンプトのタイトル
-		AvanteThirdTitle = { fg = search_fg, bg = hl_color('MoreMsg', 'fg'), bold = true, underline = true },
-		-- ビジュアルモード時のプロンプトの入力欄
-		AvantePromptInput = { fg = 'fg', bg = 'bg', bold = true, underline = false },
-		-- ビジュアルモード時のヒント
-		AvanteInlineHint = { fg = hl_color('Comment', 'fg'), bg = 'bg', bold = false, underline = false },
-
-		-- Copilot (vim.lsp.inline_completion) のゴーストテキスト
-		ComplHint = { fg = hl_color('Comment', 'fg'), italic = true },
-		ComplHintMore = { fg = hl_color('Comment', 'fg'), bold = true },
 	}
 
 	-- テーブルからハイライトを一括設定
 	for group, colors in pairs(highlight_groups) do
-		-- 色が1つも解決できなかった場合は既定の定義を壊さないようスキップする
+		-- 色が1つも解決できなかった場合は既定の定義を壊さないようスキップ
 		if next(colors) then
 			nvim_set_hl(0, group, colors)
 		end
@@ -100,7 +86,7 @@ if colors_name then
 	apply_highlights()
 end
 
--- ":colorscheme"での切替時にも追従する
+-- ":colorscheme"での切替時にも追従
 -- (colorscheme側の"hi clear"で独自グループが消えるため再適用が必要)
 local hl_augroup = vim.api.nvim_create_augroup('AfterSetHighlights', { clear = true })
 vim.api.nvim_create_autocmd('ColorScheme', {
@@ -116,7 +102,7 @@ if colors_name == "industry" then
 	local ts_start = vim.treesitter.start
 	local bo = vim.bo
 
-	-- 除外するfiletype
+	-- 除外filetype
 	local excluded_types = {
 
 		help = true,
@@ -132,7 +118,7 @@ if colors_name == "industry" then
 		-- 現在のfiletypeを取得
 		local ft = bo[bufnr or 0].filetype
 
-		-- 除外するfiletypeが含まれていれば真
+		-- 除外filetypeが含まれていれば真
 		if excluded_types[ft] or excluded_types[lang] then
 			return
 		end
