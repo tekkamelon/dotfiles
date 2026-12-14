@@ -87,9 +87,6 @@ vim.pack.add({
 		version = "ca06d157279e658a3c585750dc1c92711b7bb1ba",
 	},
 
-	-- hlchunkの設定
-	{ src = "https://github.com/shellRaining/hlchunk.nvim" },
-
 	-- render-markdownの設定
 	{ src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
 
@@ -101,6 +98,7 @@ vim.pack.add({
 	{ src = "https://github.com/echasnovski/mini.icons" },
 	{ src = "https://github.com/echasnovski/mini.surround" },
 	{ src = "https://github.com/nvim-mini/mini.diff" },
+	{ src = "https://github.com/nvim-mini/mini.indentscope" },
 
 	-- blink.cmpの設定
 	{ src = "https://github.com/saghen/blink.cmp",                         version = vim.version.range("1.*") },
@@ -237,15 +235,6 @@ require("lz.n").load({
 		end,
 	},
 
-	-- hlchunkの設定
-	{
-		"hlchunk.nvim",
-		event = { "BufReadPost", "BufNewFile" },
-		after = function()
-			require("plugins.hlchunk")
-		end,
-	},
-
 	-- render-markdownの設定
 	{
 		"render-markdown.nvim",
@@ -364,6 +353,24 @@ require("lz.n").load({
 				},
 				-- 矩形選択時に各行を囲む
 				respect_selection_type = true,
+			})
+		end,
+	},
+
+	-- mini.indentscopeの設定
+	{
+		"mini.indentscope",
+		event = { "BufReadPost", "BufNewFile" },
+		after = function()
+			require("mini.indentscope").setup({
+				options = {
+					-- インデントスコープの表示を有効化
+					try_as_border = true,
+				},
+				draw = {
+					delay = 0,
+					animation = require("mini.indentscope").gen_animation.none(),
+				},
 			})
 		end,
 	},
