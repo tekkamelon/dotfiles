@@ -273,7 +273,7 @@ curl -sL https://github.com/tree-sitter/tree-sitter/releases/download/v0.26.13/t
 | `ComplHint` / `ComplHintMore` | インライン補完のゴーストテキスト | `Comment` |
 
 - 適用処理は `apply_highlights()` にまとめ、起動時と `ColorScheme` イベントの両方で実行する。`:colorscheme` 切替時はスキーム側の `hi clear` で独自グループが消えるため、autocmd での再適用が必須
-- `TabLineFill` の背景色は `lua/features/bufferline.lua` 側でも `Normal` の背景色を設定するが、値は同一
+- タブラインのハイライトは `after_set.lua` に集約した (かつては `lua/features/bufferline.lua` 側でも `TabLineFill` の背景色を設定していた)
 
 ## ファイルタイプとテンプレート
 

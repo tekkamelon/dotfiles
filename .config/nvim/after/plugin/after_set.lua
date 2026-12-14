@@ -64,7 +64,7 @@ local function apply_highlights()
 		TabLineSel = { fg = search_fg, bg = hl_color('MoreMsg', 'fg'), bold = true, underline = true },
 		-- 非アクティブのバッファ
 		TabLine = { fg = hl_color('Comment', 'fg'), bg = 'bg', bold = false, underline = false },
-		-- 余白の埋め立て
+		-- 余白の埋め立て (lua/features/bufferline.lua から移管)
 		TabLineFill = { fg = hl_color('Comment', 'fg'), bg = 'bg', bold = false, underline = false },
 		-- 未保存: 選択中
 		TabLineSelMod = { fg = search_fg, bg = pick_color({ 'WarningMsg', 'DiagnosticError' }, 'fg'), bold = true, underline = true },

@@ -1,11 +1,7 @@
 -- タブラインを常に表示(2 = 常に表示, 1 = 2つ以上のタブ時のみ)
 vim.o.showtabline = 2
 
--- 現在のカラースキームの背景色を取得 (link = false でリンク先の実体を解決)
-local normal_hl = vim.api.nvim_get_hl(0, { name = "Normal", link = false })
-
--- バッファ名以外の背景色
-vim.api.nvim_set_hl(0, "TabLineFill", { bg = normal_hl.bg })
+-- ハイライトは after/plugin/after_set.lua の apply_highlights() で設定する
 
 local api = vim.api
 local fn = vim.fn
