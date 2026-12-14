@@ -40,6 +40,8 @@ curl -sL https://github.com/tree-sitter/tree-sitter/releases/download/v0.26.13/t
     ├── plugins.lua                プラグインの導入と遅延読み込みの定義
     ├── plugins_old.lua            lazy.nvim 時代の定義 (未使用)
     ├── features/float_netrw.lua   左上フロート netrw の実装
+    ├── features/statusline.lua    標準 'statusline' 式によるステータスライン
+    ├── features/bufferline.lua    標準 'tabline' 式によるタブライン
     ├── keymaps/general.lua        プラグインに依存しないキーマップ
     ├── keymaps/plugins.lua        プラグイン用キーマップ
     ├── pop-os_plug.lua            jetpack 時代の設定 (未使用)
@@ -243,9 +245,35 @@ curl -sL https://github.com/tree-sitter/tree-sitter/releases/download/v0.26.13/t
 - `cmdheight` は通常 0。マクロ記録中だけ 1 にし、VSCode 起動時は 1 固定
 - `after/plugin/after_set.lua` で以下を設定
     - `CursorLine` をアンダーラインに
-    - `Pmenu` / `PmenuSel` を colorscheme 別に上書き
-    - `Eyeliner*`, `MiniStatusline*`, `MiniTabline*`, `Avante*`, `ComplHint*` の配色
+    - 独自ハイライトの配色 (後述の「独自ハイライトの配色」)
     - 全 filetype で `formatoptions-=ro` (改行時の自動コメント継続を無効化)
+
+### 独自ハイライトの配色 (after/plugin/after_set.lua)
+
+ステータスラインのモード表示、タブライン、ポップアップメニューなどの配色は、固定のカラーコードを持たず実行中の colorscheme から動的に取得する。色相が colorscheme に追従するため、どのスキームでも配色が馴染む。
+
+- `vim.api.nvim_get_hl(0, { name = <group>, link = false })` でリンク先のグループを実色 (24bit 整数) に解決して取得する。戻り値は `fg` / `bg` キーで返る (`foreground` / `background` ではない点に注意)。取得した値はそのまま `nvim_set_hl` に渡せる
+- `nvim_set_hl` に渡す色の文字列 `'fg'` / `'bg'` は `Normal` の前景色 / 背景色の別名。レンダリング時に解決されるため、`Normal` と同じ色でよい箇所 (タブラインの余白など) で使用する
+- 強調色の上に載せる文字色は原則として `Search` の fg を使う。テーマ自身が「明るい強調色 × 対抗色」のペアとして選んだ組み合わせを流用する形
+- `pick_color()` は候補グループを先頭から順に解決し、最初に色が取れたグループを採用する。マゼンタ系のようにスキームごとに割り当て先が異なる色 (`industry` は `Identifier`、`iceberg` は `Constant`) は候補チェーンで吸収する
+
+| 独自グループ | 役割 | 導出元 |
+| --- | --- | --- |
+| `Pmenu` / `PmenuSel` | ポップアップメニュー | `Normal` + `NormalFloat` / `Search` |
+| `EyelinerPrimary` / `EyelinerSecondary` | eyeliner のジャンプマーカー | `DiagnosticError` → `WarningMsg` / `DiagnosticWarn` |
+| `StatusLineModeNormal` | モード表示 (NORMAL) | `MoreMsg` |
+| `StatusLineModeInsert` | モード表示 (INSERT) | `Underlined` → `Identifier` → `DiagnosticInfo` |
+| `StatusLineModeVisual` | モード表示 (VISUAL) | `Search` |
+| `StatusLineModeCommand` | モード表示 (COMMAND / TERMINAL) | `String` |
+| `StatusLineModeReplace` | モード表示 (REPLACE) | `WarningMsg` → `DiagnosticError` |
+| `StatusLineLsp` | LSP クライアント数 | `Identifier` → `Constant` |
+| `TabLineSel` / `TabLineSelMod` | タブライン (選択中 / 選択中+未保存) | `MoreMsg` / `WarningMsg` → `DiagnosticError` |
+| `TabLine` / `TabLineMod` / `TabLineFill` | タブライン (非アクティブ / 非アクティブ+未保存 / 余白) | `Comment` + `Normal` の背景 / `DiagnosticWarn` |
+| `AvanteSubtitle` / `AvanteThirdTitle` / `AvantePromptInput` / `AvanteInlineHint` | avante の UI | `String` / `MoreMsg` / `Comment` / `Normal` |
+| `ComplHint` / `ComplHintMore` | インライン補完のゴーストテキスト | `Comment` |
+
+- 適用処理は `apply_highlights()` にまとめ、起動時と `ColorScheme` イベントの両方で実行する。`:colorscheme` 切替時はスキーム側の `hi clear` で独自グループが消えるため、autocmd での再適用が必須
+- `TabLineFill` の背景色は `lua/features/bufferline.lua` 側でも `Normal` の背景色を設定するが、値は同一
 
 ## ファイルタイプとテンプレート
 

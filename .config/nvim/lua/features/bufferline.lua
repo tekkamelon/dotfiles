@@ -5,7 +5,7 @@ vim.o.showtabline = 2
 local normal_hl = vim.api.nvim_get_hl(0, { name = "Normal", link = false })
 
 -- バッファ名以外の背景色
-vim.api.nvim_set_hl(0, "TabLineFill", { bg = normal_hl.background })
+vim.api.nvim_set_hl(0, "TabLineFill", { bg = normal_hl.bg })
 
 local api = vim.api
 local fn = vim.fn
