@@ -63,8 +63,7 @@ local function apply_highlights()
 		-- 選択中のバッファ
 		TabLineSel = { fg = search_fg, bg = hl_color('MoreMsg', 'fg'), bold = true, underline = true },
 		-- 非アクティブのバッファ
-		TabLine = { fg = hl_color('Comment', 'fg'), bg = 'bg', bold = false, underline = false },
-		-- TabLine = { fg = 'grey', bg = 'bg', bold = false, underline = false },
+		TabLine = { fg = 'grey', bg = 'bg', bold = false, underline = false },
 		-- 余白の埋め立て
 		TabLineFill = { fg = hl_color('Comment', 'fg'), bg = 'bg', bold = false, underline = false },
 		-- 未保存: 選択中
