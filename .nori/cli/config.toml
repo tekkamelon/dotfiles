@@ -1,4 +1,4 @@
-agent = "goose"
+agent = "deepseek"
 [projects."/home/tekkamelon"]
 trust_level = "trusted"
 
@@ -8,26 +8,38 @@ trust_level = "trusted"
 [projects."/home/tekkamelon/Documents/github/sh-mpd"]
 trust_level = "trusted"
 
+[projects."/home/tekkamelon/Documents/github/ouj/Reflecting_on_Lifelong_Learning"]
+trust_level = "trusted"
+
 [cli]
 first_launch_complete = true
 
 
+# [[agents]]
+# name = "goose"
+# slug = "goose"
+#
+# [agents.distribution.local]
+# command = "goose"
+# args = ["acp"]
+#
+# [[agents]]
+# name = "grok"
+# slug = "grok"
+#
+# [agents.distribution.local]
+# command = "grok"
+# args = ["agent", "stdio"]
+#
 [[agents]]
-name = "goose"
-slug = "goose"
+name = "deepseek"
+slug = "deepseek"
 
 [agents.distribution.local]
-command = "goose"
-args = ["acp"]
+command = "dsh"
+args = ["--profile", "acp"]
 
-[[agents]]
-name = "grok"
-slug = "grok"
-
-[agents.distribution.local]
-command = "grok"
-args = ["agent", "stdio"]
-
-[default_models]
-goose = "preview/Kimi-K2.6"
-grok = "grok-4.5"
+# [default_models]
+# goose = "preview/Kimi-K2.6"
+# grok = "grok-4.5"
+# deepseek = "deepseek-v4.1-flash"
