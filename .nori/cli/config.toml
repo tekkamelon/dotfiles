@@ -15,22 +15,6 @@ trust_level = "trusted"
 first_launch_complete = true
 
 
-# [[agents]]
-# name = "goose"
-# slug = "goose"
-#
-# [agents.distribution.local]
-# command = "goose"
-# args = ["acp"]
-#
-# [[agents]]
-# name = "grok"
-# slug = "grok"
-#
-# [agents.distribution.local]
-# command = "grok"
-# args = ["agent", "stdio"]
-#
 [[agents]]
 name = "deepseek"
 slug = "deepseek"
@@ -39,7 +23,10 @@ slug = "deepseek"
 command = "dsh"
 args = ["--profile", "acp"]
 
-# [default_models]
-# goose = "preview/Kimi-K2.6"
-# grok = "grok-4.5"
-# deepseek = "deepseek-v4.1-flash"
+[[agents]]
+name = "hermes"
+slug = "hermes"
+
+[agents.distribution.local]
+command = "sh"
+args = ["-c", "exec ssh \"${HERMES_SERVER:?HERMES_SERVER is not set}\" hermes acp", "sh"]
