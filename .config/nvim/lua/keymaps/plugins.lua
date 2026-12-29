@@ -54,8 +54,8 @@ M.setup_neovim = function()
 
 		-- 組み込みのコメントトグル (gcc / gc)
 		-- コメントアウト (ノーマルモードは行, ビジュアルモードは選択範囲)
-		{ 'n',          '<leader>g',  'gcc',                                                                                   { remap = true } },
-		{ 'v',          '<leader>g',  'gc',                                                                                    { remap = true } },
+		{ 'n',          '<leader>g',  'gcc',                                           { remap = true } },
+		{ 'v',          '<leader>g',  'gc',                                            { remap = true } },
 
 		-- vim-partedit
 		-- ビジュアルモード時にコマンドを表示
@@ -104,6 +104,8 @@ M.setup_neovim = function()
 		{ 'n',          '<leader>aM', ':Avante acp models<CR>' },
 		-- チャット内容をクリア
 		{ 'n',          '<leader>ar', ':AvanteClear<CR>' },
+		-- 履歴を表示
+		{ 'n',          '<leader>ah', ':Avante resume<CR>' },
 
 		-- img-clip
 		-- クリップボードの画像を貼り付ける
