@@ -3,15 +3,16 @@
 
 if vim.g.vscode then return end
 
--- 環境変数からプロバイダ名を取得
+-- 環境変数からプロバイダ名,Hermesのホスト名を取得
 local provider_name = vim.env.AVANTE_PROVIDER
+local hermes_server = vim.env.HERMES_SERVER
 
 -- 変数の値がなければエラー通知
 if not provider_name then
 	vim.notify("AVANTE_PROVIDER environment variable is not set", vim.log.levels.ERROR)
 	return
 else
-	-- 起動時にプロバイダを通知
+	-- 起動時に変数の値を通知
 	vim.notify("provider: " .. provider_name, vim.log.levels.INFO)
 end
 
@@ -26,9 +27,6 @@ require('avante').setup {
 	---@type Mode
 	mode = "agentic",
 
-	-- CLIコーディングエージェント
-	-- コマンドと引数を指定してプロバイダを定義
-	--  avante起動前に`:lua require("avante.api").switch_provider("opencode")`などで切り替え可能
 	acp_providers = {
 
 		["opencode"] = {
@@ -83,6 +81,15 @@ require('avante').setup {
 		["hermes"] = {
 			command = "hermes",
 			args = { "acp" },
+		},
+
+		["hermes-remote"] = {
+			command = "ssh",
+			args = {
+				hermes_server,
+				"hermes",
+				"acp",
+			},
 		},
 
 		["grok"] = {
