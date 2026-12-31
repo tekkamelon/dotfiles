@@ -29,60 +29,6 @@ require('avante').setup {
 
 	acp_providers = {
 
-		["opencode"] = {
-			command = "opencode",
-			args = { "acp" }
-		},
-
-		["qwen-code"] = {
-			command = "qwen",
-			args = { "--acp" },
-		},
-
-		["goose"] = {
-			command = "goose",
-			args = { "acp" },
-			-- 環境変数からAPIキーを渡さないと動作しない
-			env = {
-				NVIDIA_API_KEY = vim.env.NVIDIA_API_KEY,
-				OPENROUTER_API_KEY = vim.env.OPENROUTER_API_KEY,
-				SAKURA_API_KEY = vim.env.SAKURA_API_KEY,
-				CUSTOM_SAKURA_API_KEY = vim.env.SAKURA_API_KEY,
-				-- MCPサーバー用APIキー
-				BRAVE_API_KEY = vim.env.BRAVE_API_KEY,
-			},
-		},
-
-		["cline"] = {
-			command = "cline",
-			args = { "--acp" },
-		},
-
-		["openhands"] = {
-			command = "openhands",
-			args = { "acp" },
-		},
-
-		["kilocode"] = {
-			command = "kilocode",
-			args = { "acp" },
-		},
-
-		["codex"] = {
-			command = "npx",
-			args = { "@zed-industries/codex-acp" },
-		},
-
-		["zeroclaw"] = {
-			command = "zeroclaw",
-			args = { "acp" },
-		},
-
-		["hermes"] = {
-			command = "hermes",
-			args = { "acp" },
-		},
-
 		["hermes-remote"] = {
 			command = "ssh",
 			args = {
@@ -98,14 +44,6 @@ require('avante').setup {
 				"agent",
 				"stdio",
 			},
-		},
-
-		-- ======= 注意 ======
-		-- 事前にpi側で`/login`コマンドを実行してログインしておく
-		-- `~/.pi/agent/auth.json`に使用したいAPIキーがあるかを確認
-		["pi"] = {
-			command = "pi-acp",
-			args = {},
 		},
 
 		-- ======= 注意 ======
